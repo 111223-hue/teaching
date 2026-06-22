@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="教具通：教材與教具借用管理平台">
+  <title>教具通｜教材借用平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="教具通首頁">
+      <span class="brand-mark">教</span>
+      <span><strong>教具通</strong><small>Teaching Library</small></span>
+    </a>
+    <nav aria-label="主要導覽">
+      <a class="nav-link active" href="#catalog">教材總覽</a>
+      <a class="nav-link" href="#loans">我的借用</a>
+    </nav>
+    <button class="profile-button" type="button" aria-label="使用者選單">
+      <span class="avatar">王</span>
+      <span class="profile-copy"><strong>王老師</strong><small>教學部</small></span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">教材借用，一站完成</p>
+        <h1 id="hero-title">讓好教材，<br><span>流動到每堂課。</span></h1>
+        <p>快速找到適合的教材與教具，掌握庫存、預約借用，讓教學準備更從容。</p>
+        <a class="primary-action" href="#catalog">開始找教材 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-card card-back"><span>SIM</span></div>
+        <div class="visual-card card-main">
+          <span class="visual-label">本月熱門</span>
+          <div class="visual-icon">✚</div>
+          <strong>臨床技能訓練組</strong>
+          <small>借用率 86%</small>
+        </div>
+        <div class="floating-note"><strong>24</strong><span>項教材<br>可立即借用</span></div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="借用統計">
+      <article><span>教材總數</span><strong id="total-count">0</strong><small>項</small></article>
+      <article><span>可立即借用</span><strong id="available-count">0</strong><small>項</small></article>
+      <article><span>我的借用</span><strong id="loan-count">0</strong><small>項</small></article>
+      <article><span>即將到期</span><strong id="due-count">0</strong><small>項</small></article>
+    </section>
+
+    <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">探索資源</p><h2 id="catalog-title">教材總覽</h2></div>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="搜尋教材名稱或標籤…" autocomplete="off">
+        </label>
+      </div>
+      <div class="filter-row" id="category-filters" aria-label="教材分類"></div>
+      <div class="catalog-grid" id="catalog-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <strong>找不到符合的教材</strong>
+        <p>試試其他關鍵字或分類。</p>
+      </div>
+    </section>
+
+    <section class="loans-section" id="loans" aria-labelledby="loans-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">借用管理</p><h2 id="loans-title">我的借用</h2></div>
+        <p class="section-note">資料會保存在這個瀏覽器中</p>
+      </div>
+      <div class="loan-list" id="loan-list"></div>
+    </section>
+  </main>
+
+  <dialog id="borrow-dialog" class="borrow-dialog">
+    <form id="borrow-form" method="dialog">
+      <div class="dialog-head">
+        <div><p class="eyebrow">借用申請</p><h2 id="dialog-title">教材名稱</h2></div>
+        <button class="icon-button" type="button" id="close-dialog" aria-label="關閉">×</button>
+      </div>
+      <input type="hidden" id="material-id">
+      <div class="form-grid">
+        <label>借用人<input id="borrower" name="borrower" required value="王老師"></label>
+        <label>所屬單位<input id="department" name="department" required value="教學部"></label>
+        <label>借用日期<input id="start-date" name="startDate" type="date" required></label>
+        <label>預計歸還<input id="end-date" name="endDate" type="date" required></label>
+        <label class="full-field">用途說明<textarea id="purpose" name="purpose" rows="3" placeholder="例如：臨床技能課程實作" required></textarea></label>
+      </div>
+      <div class="dialog-actions">
+        <button class="secondary-action" type="button" id="cancel-dialog">取消</button>
+        <button class="primary-action" type="submit">確認借用</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer><strong>教具通</strong><span>讓教學資源被好好使用。</span><small>© 2026 Teaching Library</small></footer>
+  <script src="app.js"></script>
+</body>
+</html>
